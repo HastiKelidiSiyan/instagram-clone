@@ -4,17 +4,8 @@ import 'package:instagram_clone/core/network/dio_client.dart';
 import 'package:instagram_clone/models/app_failure.dart';
 import 'package:instagram_clone/models/domain/message_with_sender.dart';
 import 'package:instagram_clone/models/domain/post_with_media.dart';
-import 'package:instagram_clone/models/message_model.dart';
-import 'package:instagram_clone/models/post_model.dart';
 import 'package:instagram_clone/models/story_model.dart';
 import 'package:instagram_clone/models/user_model.dart';
-import 'package:instagram_clone/models/conversation_model.dart';
-import 'package:instagram_clone/models/converstion_member_model.dart';
-import 'package:instagram_clone/models/story_view_model.dart';
-import 'package:instagram_clone/models/post_media_model.dart';
-import 'package:instagram_clone/models/comment_model.dart';
-import 'package:instagram_clone/models/like_model.dart';
-import 'package:instagram_clone/models/follow_model.dart';
 import 'package:instagram_clone/models/domain/post_item.dart';
 import 'package:instagram_clone/models/domain/story_item_data.dart';
 import 'package:instagram_clone/models/domain/profile_data.dart';
@@ -47,8 +38,8 @@ class RemoteDataSource {
       return UserModel.fromJson(
         Map<String, dynamic>.from(profiles.first),
       );
-    } on DioException catch (e) {
-      throw mapDioException(e);
+    } on DioException catch (exception) {
+      throw mapDioException(exception);
     }
   }
 
@@ -140,8 +131,8 @@ class RemoteDataSource {
             ),
           )
           .toList();
-    } on DioException catch (e) {
-      throw mapDioException(e);
+    } on DioException catch (exception) {
+      throw mapDioException(exception);
     }
   }
 
@@ -151,8 +142,8 @@ class RemoteDataSource {
         '/rest/v1/profiles',
         data: user.toJson(),
       );
-    } on DioException catch (e) {
-      throw mapDioException(e);
+    } on DioException catch (exception) {
+      throw mapDioException(exception);
     }
   }
 
@@ -423,15 +414,24 @@ class RemoteDataSource {
           )
           .toList();
 
-      items.sort((first, second) {
-        final firstDate =
-            first.latestMessage?.createdAt ?? first.conversation.createdAt;
+      for (var pass = 0; pass < items.length - 1; pass++) {
+        for (var index = 0; index < items.length - pass - 1; index++) {
+          final leftItem = items[index];
+          final rightItem = items[index + 1];
 
-        final secondDate =
-            second.latestMessage?.createdAt ?? second.conversation.createdAt;
+          final leftDate = leftItem.latestMessage?.createdAt ??
+              leftItem.conversation.createdAt;
 
-        return secondDate.compareTo(firstDate);
-      });
+          final rightDate = rightItem.latestMessage?.createdAt ??
+              rightItem.conversation.createdAt;
+
+          // Move the newer conversation toward the beginning of the list.
+          if (rightDate.isAfter(leftDate)) {
+            items[index] = rightItem;
+            items[index + 1] = leftItem;
+          }
+        }
+      }
 
       return items;
     } on DioException catch (exception) {
