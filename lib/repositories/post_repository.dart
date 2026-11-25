@@ -8,7 +8,7 @@ import 'package:instagram_clone/models/post_media_model.dart';
 import 'package:instagram_clone/models/post_model.dart';
 import 'package:instagram_clone/models/domain/post_item.dart';
 import 'package:instagram_clone/database/database.dart' hide Post;
-import 'package:instagram_clone/services/connection_availability%20.dart';
+import 'package:instagram_clone/services/connection_availability.dart';
 
 class PostRepository {
   final RemoteDataSource remoteDataSource = RemoteDataSource();

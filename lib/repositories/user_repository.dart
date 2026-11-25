@@ -4,7 +4,7 @@ import 'package:instagram_clone/models/app_failure.dart';
 import 'package:instagram_clone/models/domain/profile_data.dart';
 import 'package:instagram_clone/models/user_model.dart';
 import 'package:instagram_clone/repositories/auth_repository.dart';
-import 'package:instagram_clone/services/connection_availability%20.dart';
+import 'package:instagram_clone/services/connection_availability.dart';
 
 class UserRepository {
   final RemoteDataSource remoteDataSource = RemoteDataSource();

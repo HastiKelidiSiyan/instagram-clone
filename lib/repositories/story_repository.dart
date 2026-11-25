@@ -4,7 +4,7 @@ import 'package:instagram_clone/models/story_model.dart';
 import 'package:instagram_clone/models/story_view_model.dart';
 import 'package:instagram_clone/models/domain/story_item_data.dart';
 import 'package:instagram_clone/database/database.dart';
-import 'package:instagram_clone/services/connection_availability%20.dart';
+import 'package:instagram_clone/services/connection_availability.dart';
 
 class StoryRepository {
   final RemoteDataSource remoteDataSource = RemoteDataSource();

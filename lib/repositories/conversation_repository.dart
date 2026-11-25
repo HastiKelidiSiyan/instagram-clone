@@ -1,7 +1,7 @@
 import 'package:instagram_clone/data_source/remote_data_source.dart';
 import 'package:instagram_clone/models/domain/direct_conversation_item.dart';
 import 'package:instagram_clone/models/domain/message_with_sender.dart';
-import 'package:instagram_clone/services/connection_availability%20.dart';
+import 'package:instagram_clone/services/connection_availability.dart';
 
 class ConversationRepository {
   final RemoteDataSource remoteDataSource = RemoteDataSource();
