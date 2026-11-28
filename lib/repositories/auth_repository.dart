@@ -17,11 +17,13 @@ class AuthRepository {
       password,
     );
 
-    await tokenStorage.saveSession(
-      accessToken: auth.accessToken,
-      refreshToken: auth.refreshToken,
-      userId: auth.userId,
-    );
+    if (auth.accessToken != null && auth.refreshToken != null) {
+      await tokenStorage.saveSession(
+        accessToken: auth.accessToken!,
+        refreshToken: auth.refreshToken!,
+        userId: auth.userId!,
+      );
+    }
   }
 
   Future<void> logout() async {
@@ -49,9 +51,9 @@ class AuthRepository {
 
     if (auth.accessToken != null && auth.refreshToken != null) {
       await tokenStorage.saveSession(
-        accessToken: auth.accessToken,
-        refreshToken: auth.refreshToken,
-        userId: auth.userId,
+        accessToken: auth.accessToken!,
+        refreshToken: auth.refreshToken!,
+        userId: auth.userId!,
       );
     }
 

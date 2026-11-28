@@ -241,21 +241,30 @@ class _SignupScreenState extends State<SignupScreen> {
           _passwordController.text,
         );
 
+        if (!mounted) return;
+
         UserModel user = UserModel(
-          id: auth.userId,
+          id: auth.userId!,
           name: _nameController.text,
           username: _usernameController.text,
           avatarUrl: null,
           bio: null,
           createdAt: DateTime.now(),
         );
-        if (await UserRepository().addUser(user)) {
+
+        final isUserCreated = await UserRepository().addUser(user);
+
+        if (!mounted) return;
+
+        if (isUserCreated) {
           AppFeedback.showSuccess(context, 'User was created successfully');
           Get.back();
         } else {
           AppFeedback.showException(context, 'User creation failed. Try again');
         }
       } catch (e) {
+        if (!mounted) return;
+
         AppFeedback.showException(context, 'User creation failed. Try again: $e');
       }
     }

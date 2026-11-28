@@ -78,6 +78,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (isUservalid) {
         Get.off(() => const LoadingScreen());
       } else {
+        if (!mounted) return;
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text("Invalid username or password"),

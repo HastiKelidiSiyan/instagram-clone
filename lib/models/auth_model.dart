@@ -1,8 +1,8 @@
 class AuthModel {
-  final String accessToken;
-  final String refreshToken;
+  final String? accessToken;
+  final String? refreshToken;
   final int expiresIn;
-  final String userId;
+  final String? userId;
 
   AuthModel({
     required this.accessToken,

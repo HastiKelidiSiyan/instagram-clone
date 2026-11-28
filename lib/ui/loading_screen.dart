@@ -24,7 +24,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
   }
 
   void _loadUser() async {
-    await Future.delayed(const Duration(seconds: 5), () async {
+    await Future.delayed(const Duration(seconds: 3), () async {
       try {
         final currentUserId = await AuthRepository().getCurrentUserId();
 
