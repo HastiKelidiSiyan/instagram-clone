@@ -1,13 +1,6 @@
-import 'package:instagram_clone/data_source/local_data_source.dart';
 import 'package:instagram_clone/data_source/remote_data_source.dart';
-import 'package:instagram_clone/models/comment_model.dart';
 import 'package:instagram_clone/models/domain/post_with_media.dart';
-import 'package:instagram_clone/models/follow_model.dart';
-import 'package:instagram_clone/models/like_model.dart';
-import 'package:instagram_clone/models/post_media_model.dart';
-import 'package:instagram_clone/models/post_model.dart';
 import 'package:instagram_clone/models/domain/post_item.dart';
-import 'package:instagram_clone/database/database.dart' hide Post;
 import 'package:instagram_clone/services/connection_availability.dart';
 
 class PostRepository {
@@ -30,6 +23,5 @@ class PostRepository {
 
     return null;
   }
-
 
 }

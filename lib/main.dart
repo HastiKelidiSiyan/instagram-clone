@@ -4,7 +4,6 @@ import 'package:instagram_clone/core/network/dio_client.dart';
 import 'package:instagram_clone/repositories/auth_repository.dart';
 import 'package:instagram_clone/ui/loading_screen.dart';
 import 'package:instagram_clone/ui/login_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   DioClient.setupInterceptors();
