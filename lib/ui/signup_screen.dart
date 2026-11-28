@@ -561,95 +561,83 @@ class _SignupScreenState extends State<SignupScreen> {
                 ],
               ),
               SizedBox(height: 12),
-              Row(
-                children: [
-                  Row(
-                    children: [
-                      SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: Radio(
-                          value: 1,
-                          groupValue: _radioGroupValue,
-                          onChanged: (value) {
-                            setState(() {
-                              _radioGroupValue = value;
-                              _validateGender();
-                            });
-                          },
-                          fillColor: WidgetStateProperty.resolveWith<Color>((
-                            states,
-                          ) {
-                            if (states.contains(WidgetState.selected)) {
-                              return Color(0xFF3897F0);
-                            }
-                            return Color(0xFF8E8E8E);
-                          }),
+              RadioGroup<int>(
+                groupValue: _radioGroupValue,
+                onChanged: (value) {
+                  setState(() {
+                    _radioGroupValue = value;
+                    _validateGender();
+                  });
+                },
+                child: Row(
+                  children: [
+                    Row(
+                      children: [
+                        SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: Radio<int>(
+                            value: 1,
+                            fillColor: WidgetStateProperty.resolveWith<Color>((
+                              states,
+                            ) {
+                              if (states.contains(WidgetState.selected)) {
+                                return Color(0xFF3897F0);
+                              }
+                              return Color(0xFF8E8E8E);
+                            }),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 8),
-                      Text("Male"),
-                    ],
-                  ),
-                  SizedBox(width: 12),
-                  Row(
-                    children: [
-                      SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: Radio(
-                          value: 2,
-                          groupValue: _radioGroupValue,
-                          onChanged: (value) {
-                            setState(() {
-                              _radioGroupValue = value;
-                              _validateGender();
-                            });
-                          },
-                          fillColor: WidgetStateProperty.resolveWith<Color>((
-                            states,
-                          ) {
-                            if (states.contains(WidgetState.selected)) {
-                              return Color(0xFF3897F0);
-                            }
-                            return Color(0xFF8E8E8E);
-                          }),
+                        SizedBox(width: 8),
+                        Text("Male"),
+                      ],
+                    ),
+                    SizedBox(width: 12),
+                    Row(
+                      children: [
+                        SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: Radio<int>(
+                            value: 2,
+                            fillColor: WidgetStateProperty.resolveWith<Color>((
+                              states,
+                            ) {
+                              if (states.contains(WidgetState.selected)) {
+                                return Color(0xFF3897F0);
+                              }
+                              return Color(0xFF8E8E8E);
+                            }),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 8),
-                      Text("Female"),
-                    ],
-                  ),
-                  SizedBox(width: 12),
-                  Row(
-                    children: [
-                      SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: Radio(
-                          value: 3,
-                          groupValue: _radioGroupValue,
-                          onChanged: (value) {
-                            setState(() {
-                              _radioGroupValue = value;
-                              _validateGender();
-                            });
-                          },
-                          fillColor: WidgetStateProperty.resolveWith<Color>((
-                            states,
-                          ) {
-                            if (states.contains(WidgetState.selected)) {
-                              return Color(0xFF3897F0);
-                            }
-                            return Color(0xFF8E8E8E);
-                          }),
+                        SizedBox(width: 8),
+                        Text("Female"),
+                      ],
+                    ),
+                    SizedBox(width: 12),
+                    Row(
+                      children: [
+                        SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: Radio<int>(
+                            value: 3,
+                            fillColor: WidgetStateProperty.resolveWith<Color>((
+                              states,
+                            ) {
+                              if (states.contains(WidgetState.selected)) {
+                                return Color(0xFF3897F0);
+                              }
+                              return Color(0xFF8E8E8E);
+                            }),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 8),
-                      Text("Other"),
-                    ],
-                  ),
-                ],
+                        SizedBox(width: 8),
+                        Text("Other"),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
