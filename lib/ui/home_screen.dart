@@ -144,6 +144,10 @@ class _HomeScreenState extends State<HomeScreen> {
         future: postsFuture,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
+            if (snapshot.data!.isEmpty) {
+              return const Center(child: Text('No posts available'));
+            }
+
             return ListView.separated(
               itemBuilder: (context, index) {
                 return PostListItem(
@@ -192,6 +196,10 @@ class _HomeScreenState extends State<HomeScreen> {
           future: storiesFuture,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
+              if (snapshot.data!.isEmpty) {
+                return const Center(child: Text('No stories available'));
+              }
+
               return ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: snapshot.data!.length + 1,

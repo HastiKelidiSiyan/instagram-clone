@@ -264,36 +264,42 @@ Widget _tabBarView(List<PostWithMedia> posts) {
     children: [
       CustomScrollView(
         slivers: [
-          SliverGrid(
-            delegate: SliverChildBuilderDelegate(
-              (BuildContext context, int index) {
-                final media = posts[index].media;
+          if (posts.isEmpty)
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(child: Text('No posts available')),
+            )
+          else
+            SliverGrid(
+              delegate: SliverChildBuilderDelegate(
+                (BuildContext context, int index) {
+                  final media = posts[index].media;
 
-                if (media.isEmpty) {
-                  return const Center(
-                    child: Icon(Icons.broken_image_outlined),
+                  if (media.isEmpty) {
+                    return const Center(
+                      child: Icon(Icons.broken_image_outlined),
+                    );
+                  }
+
+                  return CachedNetworkImage(
+                    imageUrl: media.first.mediaUrl,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                    errorWidget: (context, url, error) => const Center(
+                      child: Icon(Icons.broken_image_outlined),
+                    ),
                   );
-                }
-
-                return CachedNetworkImage(
-                  imageUrl: media.first.mediaUrl,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) => const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                  errorWidget: (context, url, error) => const Center(
-                    child: Icon(Icons.broken_image_outlined),
-                  ),
-                );
-              },
-              childCount: posts.length,
+                },
+                childCount: posts.length,
+              ),
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 140.0,
+                mainAxisSpacing: 2.0,
+                crossAxisSpacing: 2.0,
+              ),
             ),
-            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 140.0,
-              mainAxisSpacing: 2.0,
-              crossAxisSpacing: 2.0,
-            ),
-          ),
         ],
       ),
       Center(

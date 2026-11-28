@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:instagram_clone/data_source/remote_data_source.dart';
 import 'package:instagram_clone/models/domain/direct_conversation_item.dart';
 import 'package:instagram_clone/models/user_model.dart';
 import 'package:instagram_clone/repositories/conversation_repository.dart';
@@ -83,7 +82,15 @@ Widget _directsList(String currentUserId) {
       final conversations = snapshot.data ?? [];
 
       if (conversations.isEmpty) {
-        return _emptyDirectsList();
+        return const Center(
+          child: Text(
+            'No conversations yet',
+            style: TextStyle(
+              fontSize: 13,
+              color: Colors.grey,
+            ),
+          ),
+        );
       }
 
       return ListView.builder(
@@ -102,18 +109,6 @@ Widget _directsList(String currentUserId) {
         },
       );
     },
-  );
-}
-
-Widget _emptyDirectsList() {
-  return const Center(
-    child: Text(
-      'No conversations yet',
-      style: TextStyle(
-        fontSize: 13,
-        color: Colors.grey,
-      ),
-    ),
   );
 }
 
