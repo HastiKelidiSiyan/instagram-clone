@@ -21,11 +21,23 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   late Future<ProfileData?> profileData;
+  String? currentUserId;
 
   @override
   void initState() {
     super.initState();
     profileData = UserRepository().getProfileData(widget.user.id);
+    _loadCurrentUserId();
+  }
+
+  Future<void> _loadCurrentUserId() async {
+    final userId = await AuthRepository().getCurrentUserId();
+
+    if (!mounted) return;
+
+    setState(() {
+      currentUserId = userId;
+    });
   }
 
   void _retry() {
@@ -36,6 +48,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isCurrentUser = widget.user.id == currentUserId;
+
       Future<void> logout() async {
     final auth = AuthRepository();
     Get.off(LoginScreen());
@@ -43,7 +57,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
   
     return Scaffold(
-      endDrawer: Drawer(
+      endDrawer: isCurrentUser ? Drawer(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -101,8 +115,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             )
           ],
         ),
-      ),
-      appBar: _profileAppBar(widget.user),
+      ) : null,
+      appBar: _profileAppBar(widget.user, isCurrentUser),
       body: FutureBuilder<ProfileData?>(
         future: profileData,
         builder: (context, snapshot) {
@@ -135,14 +149,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             return const Center(child: Text('Profile not found.'));
           }
 
-          return _profileBody(data, context);
+          return _profileBody(data, context, isCurrentUser);
         },
       ),
     );
   }
 }
 
-PreferredSizeWidget _profileAppBar(UserModel user) {
+PreferredSizeWidget _profileAppBar(UserModel user, bool isCurrentUser) {
 
   Widget content = Row(
     children: [
@@ -168,8 +182,7 @@ PreferredSizeWidget _profileAppBar(UserModel user) {
       ),
     ],
   );
-
-  if (true) {
+  if (isCurrentUser) {
     content = Padding(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
       child: Stack(
@@ -228,14 +241,14 @@ PreferredSizeWidget _profileAppBar(UserModel user) {
   );
 }
 
-Widget _profileBody(ProfileData data, BuildContext context) {
+Widget _profileBody(ProfileData data, BuildContext context, bool isCurrentUser) {
   return DefaultTabController(
     length: 2,
     child: Column(
       children: [
         _profileContents(data, context),
         SizedBox(height: 15),
-        _editProfileButton(data.user),
+        _editProfileButton(isCurrentUser),
         SizedBox(height: 1),
         _highlights(),
         _tabBar(),
@@ -347,8 +360,8 @@ Widget _profileContents(ProfileData data, BuildContext context) {
   );
 }
 
-Widget _editProfileButton(UserModel user) {
-  if (user.id != '1') {
+Widget _editProfileButton(bool isCurrentUser) {
+  if (!isCurrentUser) {
     return SizedBox.shrink();
   }
   return Container(
