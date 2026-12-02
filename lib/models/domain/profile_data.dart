@@ -5,18 +5,22 @@ import 'post_with_media.dart';
 class ProfileData {
   final UserModel user;
   final List<PostWithMedia> posts;
+  final int postCount;
   final int followerCount;
   final int followingCount;
   final bool isFollowedByCurrentUser;
   final List<StoryModel> activeStories;
+  final bool isOffline;
 
   const ProfileData({
     required this.user,
     required this.posts,
+    required this.postCount,
     required this.followerCount,
     required this.followingCount,
     required this.isFollowedByCurrentUser,
     required this.activeStories,
+    this.isOffline = false,
   });
 
   factory ProfileData.fromJson(
@@ -26,11 +30,11 @@ class ProfileData {
     final postsJson = json['posts'] as List<dynamic>? ?? [];
     final followersJson = json['followers'] as List<dynamic>? ?? [];
     final followingJson = json['following'] as List<dynamic>? ?? [];
-    final activeStoriesJson =
-        json['active_stories'] as List<dynamic>? ?? [];
+    final activeStoriesJson = json['active_stories'] as List<dynamic>? ?? [];
 
     return ProfileData(
       user: UserModel.fromJson(json),
+      postCount: postsJson.length,
       posts: postsJson
           .map(
             (item) => PostWithMedia.fromJson(

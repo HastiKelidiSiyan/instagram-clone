@@ -10,68 +10,28 @@ class Users extends Table {
   TextColumn get name => text()();
   TextColumn get avatarUrl => text().nullable()();
   TextColumn get bio => text().nullable()();
+  IntColumn get postCount => integer().withDefault(const Constant(0))();
+  IntColumn get followerCount => integer().withDefault(const Constant(0))();
+  IntColumn get followingCount => integer().withDefault(const Constant(0))();
   DateTimeColumn get createdAt => dateTime()();
 
   @override
   Set<Column> get primaryKey => {id};
 }
 
-class Stories extends Table {
-  TextColumn get id => text()();
-  TextColumn get userId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  TextColumn get mediaUrl => text()();
-  TextColumn get mediaType => text()();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-  DateTimeColumn get expiresAt => dateTime()();
-
-  @override
-  Set<Column> get primaryKey => {id};
-
-  @override
-  List<String> get customConstraints => [
-    "CHECK (media_type IN ('image', 'video'))",
-    'CHECK (expires_at > created_at)',
-  ];
-}
-
 class Posts extends Table {
   TextColumn get id => text()();
+  @ReferenceName('authoredPosts')
   TextColumn get userId =>
       text().references(Users, #id, onDelete: KeyAction.cascade)();
   TextColumn get caption => text()();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-
-  @override
-  Set<Column> get primaryKey => {id};
-
-  @override
-  List<String> get customConstraints => [
-    'CHECK (length(trim(caption)) > 0)',
-  ];
-}
-
-class Messages extends Table {
-  TextColumn get id => text()();
-  TextColumn get conversationId =>
-      text().references(Conversations, #id, onDelete: KeyAction.cascade)();
-  TextColumn get senderId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  TextColumn get textContent => text().named('text')();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-
-  @override
-  Set<Column> get primaryKey => {id};
-}
-
-class Comments extends Table {
-  TextColumn get id => text()();
-  TextColumn get postId =>
-      text().references(Posts, #id, onDelete: KeyAction.cascade)();
-  TextColumn get userId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  TextColumn get textContent => text().named('text')();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get createdAt => dateTime()();
+  IntColumn get likeCount => integer().withDefault(const Constant(0))();
+  IntColumn get commentCount => integer().withDefault(const Constant(0))();
+  @ReferenceName('latestLikedPosts')
+  TextColumn get latestLikerId =>
+      text().nullable().references(Users, #id, onDelete: KeyAction.setNull)();
+  DateTimeColumn get cachedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -83,7 +43,7 @@ class PostMedia extends Table {
       text().references(Posts, #id, onDelete: KeyAction.cascade)();
   TextColumn get mediaUrl => text()();
   TextColumn get mediaType => text()();
-  IntColumn get position => integer().withDefault(const Constant(0))();
+  IntColumn get position => integer()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -100,102 +60,35 @@ class PostMedia extends Table {
   ];
 }
 
-class Likes extends Table {
-  TextColumn get userId =>
+class FeedItems extends Table {
+  TextColumn get currentUserId =>
       text().references(Users, #id, onDelete: KeyAction.cascade)();
   TextColumn get postId =>
       text().references(Posts, #id, onDelete: KeyAction.cascade)();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  IntColumn get position => integer()();
+  BoolColumn get isLikedByCurrentUser =>
+      boolean().withDefault(const Constant(false))();
+  DateTimeColumn get cachedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
-  Set<Column> get primaryKey => {userId, postId};
+  Set<Column> get primaryKey => {currentUserId, postId};
+
+  @override
+  List<String> get customConstraints => ['CHECK (position >= 0)'];
 }
 
-class Follows extends Table {
-  TextColumn get followerId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  TextColumn get followingId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-
-  @override
-  Set<Column> get primaryKey => {followerId, followingId};
-
-  @override
-  List<String> get customConstraints => [
-    'CHECK (follower_id <> following_id)',
-  ];
-}
-
-class StoryViews extends Table {
-  TextColumn get userId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  TextColumn get storyId =>
-      text().references(Stories, #id, onDelete: KeyAction.cascade)();
-  DateTimeColumn get viewedAt => dateTime().withDefault(currentDateAndTime)();
-
-  @override
-  Set<Column> get primaryKey => {userId, storyId};
-}
-
-class ConversationMembers extends Table {
-  TextColumn get userId =>
-      text().references(Users, #id, onDelete: KeyAction.cascade)();
-  TextColumn get conversationId =>
-      text().references(Conversations, #id, onDelete: KeyAction.cascade)();
-
-  @override
-  Set<Column> get primaryKey => {userId, conversationId};
-}
-
-class Conversations extends Table {
-  TextColumn get id => text()();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-
-  @override
-  Set<Column> get primaryKey => {id};
-}
-
-@DriftDatabase(
-  tables: [
-    Stories,
-    StoryViews,
-    Posts,
-    PostMedia,
-    Likes,
-    Comments,
-    Conversations,
-    ConversationMembers,
-    Messages,
-    Users,
-    Follows
-  ],
-)
+@DriftDatabase(tables: [Users, Posts, PostMedia, FeedItems])
 class AppDatabase extends _$AppDatabase {
   static final AppDatabase instance = AppDatabase();
 
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 1;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) async {
-      await migrator.createAll();
-    },
-    onUpgrade: (migrator, from, to) async {
-      await migrator.deleteTable('story_views');
-      await migrator.deleteTable('post_media');
-      await migrator.deleteTable('likes');
-      await migrator.deleteTable('comments');
-      await migrator.deleteTable('messages');
-      await migrator.deleteTable('conversation_members');
-      await migrator.deleteTable('stories');
-      await migrator.deleteTable('posts');
-      await migrator.deleteTable('conversations');
-      await migrator.deleteTable('follows');
-      await migrator.deleteTable('users');
       await migrator.createAll();
     },
     beforeOpen: (details) async {
