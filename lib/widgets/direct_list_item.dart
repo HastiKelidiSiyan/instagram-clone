@@ -15,14 +15,15 @@ class DirectListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = item.otherParticipant;
+    var conversationName = user.name;
+    if (conversationName.trim().isEmpty) {
+      conversationName = user.username;
+    }
     final latestMessage = item.latestMessage;
 
-    final messageText =
-        latestMessage?.text ?? 'Start a conversation';
+    final messageText = latestMessage?.text ?? 'Start a conversation';
 
-    final messageTime =
-        latestMessage?.createdAt ??
-        item.conversation.createdAt;
+    final messageTime = latestMessage?.createdAt ?? item.conversation.createdAt;
 
     return InkWell(
       onTap: onTap,
@@ -53,7 +54,7 @@ class DirectListItem extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    user.username,
+                    conversationName,
                     style: const TextStyle(fontSize: 13),
                   ),
                   Row(
