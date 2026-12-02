@@ -18,35 +18,86 @@ class HomeScreen extends StatefulWidget {
     super.key,
     required this.currentUser,
     required this.onProfileTap,
+    this.postRepository,
+    this.storyRepository,
   });
 
   final UserModel currentUser;
   final Function(String) onProfileTap;
+  final PostRepository? postRepository;
+  final StoryRepository? storyRepository;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<List<PostItem>> feedItems;
+  List<PostItem> feedItems = [];
+  bool isLoadingFeed = true;
+  bool hasFeedError = false;
+  late final PostRepository postRepository;
+  late final StoryRepository storyRepository;
   late Future<List<StoryItemData>> storyItems;
 
   @override
   void initState() {
     super.initState();
-    feedItems = PostRepository().getFeedItems(widget.currentUser.id);
-    storyItems = StoryRepository().getActiveStoryItems(widget.currentUser.id);
+    postRepository = widget.postRepository ?? PostRepository();
+    storyRepository = widget.storyRepository ?? StoryRepository();
+    storyItems = storyRepository.getActiveStoryItems(widget.currentUser.id);
+    _loadFeed();
+  }
+
+  Future<void> _loadFeed() async {
+    final cachedItems = await postRepository.getCachedFeedItems(
+      widget.currentUser.id,
+    );
+    if (!mounted) return;
+
+    if (cachedItems.isNotEmpty) {
+      setState(() {
+        feedItems = cachedItems;
+        isLoadingFeed = false;
+      });
+    }
+
+    await _refreshFeed();
   }
 
   Future<void> _refreshFeed() async {
     setState(() {
-      feedItems = PostRepository().getFeedItems(widget.currentUser.id);
+      hasFeedError = false;
+      isLoadingFeed = feedItems.isEmpty;
     });
+
+    try {
+      final freshItems = await postRepository.getFeedItems(
+        widget.currentUser.id,
+      );
+      if (!mounted) return;
+
+      setState(() {
+        feedItems = freshItems;
+        isLoadingFeed = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        hasFeedError = true;
+        isLoadingFeed = false;
+      });
+      if (error is AppFailure) {
+        AppFeedback.showFailure(context, error);
+      } else {
+        AppFeedback.showException(context, error.toString());
+      }
+    }
   }
 
   Future<void> _refreshStories() async {
     setState(() {
-      storyItems = StoryRepository().getActiveStoryItems(widget.currentUser.id);
+      storyItems = storyRepository.getActiveStoryItems(widget.currentUser.id);
     });
   }
 
@@ -57,7 +108,6 @@ class _HomeScreenState extends State<HomeScreen> {
       body: _homeBody(
         widget.currentUser,
         widget.onProfileTap,
-        feedItems,
         storyItems,
         _refreshFeed,
         _refreshStories,
@@ -115,7 +165,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _homeBody(
     UserModel me,
     Function(String) onProfileTap,
-    Future<List<PostItem>>? postsFuture,
     Future<List<StoryItemData>>? storiesFuture,
     Future<void> Function() refreshPosts,
     Future<void> Function() refreshStories,
@@ -126,59 +175,47 @@ class _HomeScreenState extends State<HomeScreen> {
         _storiesSection(me, onProfileTap, storiesFuture, refreshStories),
         Container(height: 1, color: Color(0xffcecece)),
         Expanded(
-          child: _postsSection(me, onProfileTap, postsFuture, refreshPosts),
+          child: _postsSection(onProfileTap, refreshPosts),
         ),
       ],
     );
   }
 
   Widget _postsSection(
-    UserModel me,
     Function(String) onProfileTap,
-    Future<List<PostItem>>? postsFuture,
     Future<void> Function() refreshPosts,
   ) {
+    Widget content;
+
+    if (hasFeedError) {
+      content = Center(
+        child: IconButton(
+          onPressed: refreshPosts,
+          icon: Icon(Icons.refresh),
+        ),
+      );
+    } else if (isLoadingFeed) {
+      content = Center(child: CircularProgressIndicator());
+    } else if (feedItems.isEmpty) {
+      content = const Center(child: Text('No posts available'));
+    } else {
+      content = ListView.separated(
+        itemBuilder: (context, index) {
+          return PostListItem(
+            postItem: feedItems[index],
+            onProfileTap: onProfileTap,
+          );
+        },
+        separatorBuilder: (context, index) {
+          return SizedBox(height: 0, width: 0);
+        },
+        itemCount: feedItems.length,
+      );
+    }
+
     return RefreshIndicator(
       onRefresh: refreshPosts,
-      child: FutureBuilder(
-        future: postsFuture,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            if (snapshot.data!.isEmpty) {
-              return const Center(child: Text('No posts available'));
-            }
-
-            return ListView.separated(
-              itemBuilder: (context, index) {
-                return PostListItem(
-                  postItem: snapshot.data![index],
-                  onProfileTap: onProfileTap,
-                );
-              },
-              separatorBuilder: (context, index) {
-                return SizedBox(height: 0, width: 0);
-              },
-              itemCount: snapshot.data!.length,
-            );
-          } else if (snapshot.hasError) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (snapshot.error is AppFailure) {
-                AppFeedback.showFailure(context, snapshot.error as AppFailure);
-              } else {
-                AppFeedback.showException(context, snapshot.error.toString());
-              }
-            });
-            return Center(
-              child: IconButton(
-                onPressed: refreshPosts,
-                icon: Icon(Icons.refresh),
-              ),
-            );
-          } else {
-            return Center(child: CircularProgressIndicator());
-          }
-        },
-      ),
+      child: content,
     );
   }
 

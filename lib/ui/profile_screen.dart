@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:instagram_clone/models/app_failure.dart';
-import 'package:instagram_clone/models/domain/post_with_media.dart';
 import 'package:instagram_clone/models/domain/profile_data.dart';
 import 'package:instagram_clone/repositories/auth_repository.dart';
 import 'package:instagram_clone/repositories/user_repository.dart';
@@ -12,8 +11,15 @@ import '../models/user_model.dart';
 
 class ProfileScreen extends StatefulWidget {
   final UserModel user;
+  final UserRepository? userRepository;
+  final AuthRepository? authRepository;
 
-  const ProfileScreen({super.key, required this.user});
+  const ProfileScreen({
+    super.key,
+    required this.user,
+    this.userRepository,
+    this.authRepository,
+  });
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -21,17 +27,21 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   late Future<ProfileData?> profileData;
+  late final UserRepository userRepository;
+  late final AuthRepository authRepository;
   String? currentUserId;
 
   @override
   void initState() {
     super.initState();
-    profileData = UserRepository().getProfileData(widget.user.id);
+    userRepository = widget.userRepository ?? UserRepository();
+    authRepository = widget.authRepository ?? AuthRepository();
+    profileData = userRepository.getProfileData(widget.user.id);
     _loadCurrentUserId();
   }
 
   Future<void> _loadCurrentUserId() async {
-    final userId = await AuthRepository().getCurrentUserId();
+    final userId = await authRepository.getCurrentUserId();
 
     if (!mounted) return;
 
@@ -42,7 +52,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _retry() {
     setState(() {
-      profileData = UserRepository().getProfileData(widget.user.id);
+      profileData = userRepository.getProfileData(widget.user.id);
     });
   }
 
@@ -51,9 +61,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final isCurrentUser = widget.user.id == currentUserId;
 
       Future<void> logout() async {
-    final auth = AuthRepository();
     Get.off(LoginScreen());
-    await auth.logout();
+    await authRepository.logout();
   }
   
     return Scaffold(
@@ -120,7 +129,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: FutureBuilder<ProfileData?>(
         future: profileData,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          if (snapshot.connectionState == ConnectionState.waiting &&
+              !snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
 
@@ -149,7 +159,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             return const Center(child: Text('Profile not found.'));
           }
 
-          return _profileBody(data, context, isCurrentUser);
+          return _profileBody(data, context, isCurrentUser, _retry);
         },
       ),
     );
@@ -241,7 +251,12 @@ PreferredSizeWidget _profileAppBar(UserModel user, bool isCurrentUser) {
   );
 }
 
-Widget _profileBody(ProfileData data, BuildContext context, bool isCurrentUser) {
+Widget _profileBody(
+  ProfileData data,
+  BuildContext context,
+  bool isCurrentUser,
+  VoidCallback onRetry,
+) {
   return DefaultTabController(
     length: 2,
     child: Column(
@@ -253,13 +268,23 @@ Widget _profileBody(ProfileData data, BuildContext context, bool isCurrentUser) 
         _highlights(),
         _tabBar(),
         Container(height: 1, color: Color(0xdacecece)),
-        Expanded(child: _tabBarView(data.posts)),
+        Expanded(child: _tabBarView(data, onRetry)),
       ],
     ),
   );
 }
 
-Widget _tabBarView(List<PostWithMedia> posts) {
+Widget _tabBarView(ProfileData data, VoidCallback onRetry) {
+  if (data.isOffline) {
+    return TabBarView(
+      children: [
+        _offlineProfileContent(onRetry),
+        _offlineProfileContent(onRetry),
+      ],
+    );
+  }
+
+  final posts = data.posts;
   return TabBarView(
     children: [
       CustomScrollView(
@@ -309,6 +334,22 @@ Widget _tabBarView(List<PostWithMedia> posts) {
   );
 }
 
+Widget _offlineProfileContent(VoidCallback onRetry) {
+  return Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Text('No internet connection. Retry to load this content.'),
+        TextButton.icon(
+          onPressed: onRetry,
+          icon: const Icon(Icons.refresh),
+          label: const Text('Retry'),
+        ),
+      ],
+    ),
+  );
+}
+
 Widget _tabBar() {
   return TabBar(
     tabs: [
@@ -333,7 +374,7 @@ Widget _profileContents(ProfileData data, BuildContext context) {
           children: [
             _profileProfile(user.avatarUrl ?? '', context),
             SizedBox(width: 35),
-            ProfileInfo(number: data.posts.length.toString(), label: "Posts"),
+            ProfileInfo(number: data.postCount.toString(), label: "Posts"),
             SizedBox(width: 21),
             ProfileInfo(
               number: data.followerCount.toString(),
