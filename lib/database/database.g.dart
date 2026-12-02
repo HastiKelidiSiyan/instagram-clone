@@ -1842,6 +1842,707 @@ class FeedItemsCompanion extends UpdateCompanion<FeedItem> {
   }
 }
 
+class $DirectItemsTable extends DirectItems
+    with TableInfo<$DirectItemsTable, DirectItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DirectItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _currentUserIdMeta = const VerificationMeta(
+    'currentUserId',
+  );
+  @override
+  late final GeneratedColumn<String> currentUserId = GeneratedColumn<String>(
+    'current_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES users (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _conversationIdMeta = const VerificationMeta(
+    'conversationId',
+  );
+  @override
+  late final GeneratedColumn<String> conversationId = GeneratedColumn<String>(
+    'conversation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _conversationCreatedAtMeta =
+      const VerificationMeta('conversationCreatedAt');
+  @override
+  late final GeneratedColumn<DateTime> conversationCreatedAt =
+      GeneratedColumn<DateTime>(
+        'conversation_created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _otherParticipantIdMeta =
+      const VerificationMeta('otherParticipantId');
+  @override
+  late final GeneratedColumn<String> otherParticipantId =
+      GeneratedColumn<String>(
+        'other_participant_id',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES users (id) ON DELETE CASCADE',
+        ),
+      );
+  static const VerificationMeta _latestMessageIdMeta = const VerificationMeta(
+    'latestMessageId',
+  );
+  @override
+  late final GeneratedColumn<String> latestMessageId = GeneratedColumn<String>(
+    'latest_message_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _latestMessageSenderIdMeta =
+      const VerificationMeta('latestMessageSenderId');
+  @override
+  late final GeneratedColumn<String> latestMessageSenderId =
+      GeneratedColumn<String>(
+        'latest_message_sender_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _latestMessageTextMeta = const VerificationMeta(
+    'latestMessageText',
+  );
+  @override
+  late final GeneratedColumn<String> latestMessageText =
+      GeneratedColumn<String>(
+        'latest_message_text',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _latestMessageCreatedAtMeta =
+      const VerificationMeta('latestMessageCreatedAt');
+  @override
+  late final GeneratedColumn<DateTime> latestMessageCreatedAt =
+      GeneratedColumn<DateTime>(
+        'latest_message_created_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cachedAtMeta = const VerificationMeta(
+    'cachedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> cachedAt = GeneratedColumn<DateTime>(
+    'cached_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    currentUserId,
+    conversationId,
+    conversationCreatedAt,
+    otherParticipantId,
+    latestMessageId,
+    latestMessageSenderId,
+    latestMessageText,
+    latestMessageCreatedAt,
+    position,
+    cachedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'direct_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DirectItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('current_user_id')) {
+      context.handle(
+        _currentUserIdMeta,
+        currentUserId.isAcceptableOrUnknown(
+          data['current_user_id']!,
+          _currentUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_currentUserIdMeta);
+    }
+    if (data.containsKey('conversation_id')) {
+      context.handle(
+        _conversationIdMeta,
+        conversationId.isAcceptableOrUnknown(
+          data['conversation_id']!,
+          _conversationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conversationIdMeta);
+    }
+    if (data.containsKey('conversation_created_at')) {
+      context.handle(
+        _conversationCreatedAtMeta,
+        conversationCreatedAt.isAcceptableOrUnknown(
+          data['conversation_created_at']!,
+          _conversationCreatedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conversationCreatedAtMeta);
+    }
+    if (data.containsKey('other_participant_id')) {
+      context.handle(
+        _otherParticipantIdMeta,
+        otherParticipantId.isAcceptableOrUnknown(
+          data['other_participant_id']!,
+          _otherParticipantIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_otherParticipantIdMeta);
+    }
+    if (data.containsKey('latest_message_id')) {
+      context.handle(
+        _latestMessageIdMeta,
+        latestMessageId.isAcceptableOrUnknown(
+          data['latest_message_id']!,
+          _latestMessageIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('latest_message_sender_id')) {
+      context.handle(
+        _latestMessageSenderIdMeta,
+        latestMessageSenderId.isAcceptableOrUnknown(
+          data['latest_message_sender_id']!,
+          _latestMessageSenderIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('latest_message_text')) {
+      context.handle(
+        _latestMessageTextMeta,
+        latestMessageText.isAcceptableOrUnknown(
+          data['latest_message_text']!,
+          _latestMessageTextMeta,
+        ),
+      );
+    }
+    if (data.containsKey('latest_message_created_at')) {
+      context.handle(
+        _latestMessageCreatedAtMeta,
+        latestMessageCreatedAt.isAcceptableOrUnknown(
+          data['latest_message_created_at']!,
+          _latestMessageCreatedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('cached_at')) {
+      context.handle(
+        _cachedAtMeta,
+        cachedAt.isAcceptableOrUnknown(data['cached_at']!, _cachedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {currentUserId, conversationId};
+  @override
+  DirectItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DirectItem(
+      currentUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}current_user_id'],
+      )!,
+      conversationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conversation_id'],
+      )!,
+      conversationCreatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}conversation_created_at'],
+      )!,
+      otherParticipantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}other_participant_id'],
+      )!,
+      latestMessageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}latest_message_id'],
+      ),
+      latestMessageSenderId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}latest_message_sender_id'],
+      ),
+      latestMessageText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}latest_message_text'],
+      ),
+      latestMessageCreatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}latest_message_created_at'],
+      ),
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      cachedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}cached_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DirectItemsTable createAlias(String alias) {
+    return $DirectItemsTable(attachedDatabase, alias);
+  }
+}
+
+class DirectItem extends DataClass implements Insertable<DirectItem> {
+  final String currentUserId;
+  final String conversationId;
+  final DateTime conversationCreatedAt;
+  final String otherParticipantId;
+  final String? latestMessageId;
+  final String? latestMessageSenderId;
+  final String? latestMessageText;
+  final DateTime? latestMessageCreatedAt;
+  final int position;
+  final DateTime cachedAt;
+  const DirectItem({
+    required this.currentUserId,
+    required this.conversationId,
+    required this.conversationCreatedAt,
+    required this.otherParticipantId,
+    this.latestMessageId,
+    this.latestMessageSenderId,
+    this.latestMessageText,
+    this.latestMessageCreatedAt,
+    required this.position,
+    required this.cachedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['current_user_id'] = Variable<String>(currentUserId);
+    map['conversation_id'] = Variable<String>(conversationId);
+    map['conversation_created_at'] = Variable<DateTime>(conversationCreatedAt);
+    map['other_participant_id'] = Variable<String>(otherParticipantId);
+    if (!nullToAbsent || latestMessageId != null) {
+      map['latest_message_id'] = Variable<String>(latestMessageId);
+    }
+    if (!nullToAbsent || latestMessageSenderId != null) {
+      map['latest_message_sender_id'] = Variable<String>(latestMessageSenderId);
+    }
+    if (!nullToAbsent || latestMessageText != null) {
+      map['latest_message_text'] = Variable<String>(latestMessageText);
+    }
+    if (!nullToAbsent || latestMessageCreatedAt != null) {
+      map['latest_message_created_at'] = Variable<DateTime>(
+        latestMessageCreatedAt,
+      );
+    }
+    map['position'] = Variable<int>(position);
+    map['cached_at'] = Variable<DateTime>(cachedAt);
+    return map;
+  }
+
+  DirectItemsCompanion toCompanion(bool nullToAbsent) {
+    return DirectItemsCompanion(
+      currentUserId: Value(currentUserId),
+      conversationId: Value(conversationId),
+      conversationCreatedAt: Value(conversationCreatedAt),
+      otherParticipantId: Value(otherParticipantId),
+      latestMessageId: latestMessageId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latestMessageId),
+      latestMessageSenderId: latestMessageSenderId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latestMessageSenderId),
+      latestMessageText: latestMessageText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latestMessageText),
+      latestMessageCreatedAt: latestMessageCreatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latestMessageCreatedAt),
+      position: Value(position),
+      cachedAt: Value(cachedAt),
+    );
+  }
+
+  factory DirectItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DirectItem(
+      currentUserId: serializer.fromJson<String>(json['currentUserId']),
+      conversationId: serializer.fromJson<String>(json['conversationId']),
+      conversationCreatedAt: serializer.fromJson<DateTime>(
+        json['conversationCreatedAt'],
+      ),
+      otherParticipantId: serializer.fromJson<String>(
+        json['otherParticipantId'],
+      ),
+      latestMessageId: serializer.fromJson<String?>(json['latestMessageId']),
+      latestMessageSenderId: serializer.fromJson<String?>(
+        json['latestMessageSenderId'],
+      ),
+      latestMessageText: serializer.fromJson<String?>(
+        json['latestMessageText'],
+      ),
+      latestMessageCreatedAt: serializer.fromJson<DateTime?>(
+        json['latestMessageCreatedAt'],
+      ),
+      position: serializer.fromJson<int>(json['position']),
+      cachedAt: serializer.fromJson<DateTime>(json['cachedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'currentUserId': serializer.toJson<String>(currentUserId),
+      'conversationId': serializer.toJson<String>(conversationId),
+      'conversationCreatedAt': serializer.toJson<DateTime>(
+        conversationCreatedAt,
+      ),
+      'otherParticipantId': serializer.toJson<String>(otherParticipantId),
+      'latestMessageId': serializer.toJson<String?>(latestMessageId),
+      'latestMessageSenderId': serializer.toJson<String?>(
+        latestMessageSenderId,
+      ),
+      'latestMessageText': serializer.toJson<String?>(latestMessageText),
+      'latestMessageCreatedAt': serializer.toJson<DateTime?>(
+        latestMessageCreatedAt,
+      ),
+      'position': serializer.toJson<int>(position),
+      'cachedAt': serializer.toJson<DateTime>(cachedAt),
+    };
+  }
+
+  DirectItem copyWith({
+    String? currentUserId,
+    String? conversationId,
+    DateTime? conversationCreatedAt,
+    String? otherParticipantId,
+    Value<String?> latestMessageId = const Value.absent(),
+    Value<String?> latestMessageSenderId = const Value.absent(),
+    Value<String?> latestMessageText = const Value.absent(),
+    Value<DateTime?> latestMessageCreatedAt = const Value.absent(),
+    int? position,
+    DateTime? cachedAt,
+  }) => DirectItem(
+    currentUserId: currentUserId ?? this.currentUserId,
+    conversationId: conversationId ?? this.conversationId,
+    conversationCreatedAt: conversationCreatedAt ?? this.conversationCreatedAt,
+    otherParticipantId: otherParticipantId ?? this.otherParticipantId,
+    latestMessageId: latestMessageId.present
+        ? latestMessageId.value
+        : this.latestMessageId,
+    latestMessageSenderId: latestMessageSenderId.present
+        ? latestMessageSenderId.value
+        : this.latestMessageSenderId,
+    latestMessageText: latestMessageText.present
+        ? latestMessageText.value
+        : this.latestMessageText,
+    latestMessageCreatedAt: latestMessageCreatedAt.present
+        ? latestMessageCreatedAt.value
+        : this.latestMessageCreatedAt,
+    position: position ?? this.position,
+    cachedAt: cachedAt ?? this.cachedAt,
+  );
+  DirectItem copyWithCompanion(DirectItemsCompanion data) {
+    return DirectItem(
+      currentUserId: data.currentUserId.present
+          ? data.currentUserId.value
+          : this.currentUserId,
+      conversationId: data.conversationId.present
+          ? data.conversationId.value
+          : this.conversationId,
+      conversationCreatedAt: data.conversationCreatedAt.present
+          ? data.conversationCreatedAt.value
+          : this.conversationCreatedAt,
+      otherParticipantId: data.otherParticipantId.present
+          ? data.otherParticipantId.value
+          : this.otherParticipantId,
+      latestMessageId: data.latestMessageId.present
+          ? data.latestMessageId.value
+          : this.latestMessageId,
+      latestMessageSenderId: data.latestMessageSenderId.present
+          ? data.latestMessageSenderId.value
+          : this.latestMessageSenderId,
+      latestMessageText: data.latestMessageText.present
+          ? data.latestMessageText.value
+          : this.latestMessageText,
+      latestMessageCreatedAt: data.latestMessageCreatedAt.present
+          ? data.latestMessageCreatedAt.value
+          : this.latestMessageCreatedAt,
+      position: data.position.present ? data.position.value : this.position,
+      cachedAt: data.cachedAt.present ? data.cachedAt.value : this.cachedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DirectItem(')
+          ..write('currentUserId: $currentUserId, ')
+          ..write('conversationId: $conversationId, ')
+          ..write('conversationCreatedAt: $conversationCreatedAt, ')
+          ..write('otherParticipantId: $otherParticipantId, ')
+          ..write('latestMessageId: $latestMessageId, ')
+          ..write('latestMessageSenderId: $latestMessageSenderId, ')
+          ..write('latestMessageText: $latestMessageText, ')
+          ..write('latestMessageCreatedAt: $latestMessageCreatedAt, ')
+          ..write('position: $position, ')
+          ..write('cachedAt: $cachedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    currentUserId,
+    conversationId,
+    conversationCreatedAt,
+    otherParticipantId,
+    latestMessageId,
+    latestMessageSenderId,
+    latestMessageText,
+    latestMessageCreatedAt,
+    position,
+    cachedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DirectItem &&
+          other.currentUserId == this.currentUserId &&
+          other.conversationId == this.conversationId &&
+          other.conversationCreatedAt == this.conversationCreatedAt &&
+          other.otherParticipantId == this.otherParticipantId &&
+          other.latestMessageId == this.latestMessageId &&
+          other.latestMessageSenderId == this.latestMessageSenderId &&
+          other.latestMessageText == this.latestMessageText &&
+          other.latestMessageCreatedAt == this.latestMessageCreatedAt &&
+          other.position == this.position &&
+          other.cachedAt == this.cachedAt);
+}
+
+class DirectItemsCompanion extends UpdateCompanion<DirectItem> {
+  final Value<String> currentUserId;
+  final Value<String> conversationId;
+  final Value<DateTime> conversationCreatedAt;
+  final Value<String> otherParticipantId;
+  final Value<String?> latestMessageId;
+  final Value<String?> latestMessageSenderId;
+  final Value<String?> latestMessageText;
+  final Value<DateTime?> latestMessageCreatedAt;
+  final Value<int> position;
+  final Value<DateTime> cachedAt;
+  final Value<int> rowid;
+  const DirectItemsCompanion({
+    this.currentUserId = const Value.absent(),
+    this.conversationId = const Value.absent(),
+    this.conversationCreatedAt = const Value.absent(),
+    this.otherParticipantId = const Value.absent(),
+    this.latestMessageId = const Value.absent(),
+    this.latestMessageSenderId = const Value.absent(),
+    this.latestMessageText = const Value.absent(),
+    this.latestMessageCreatedAt = const Value.absent(),
+    this.position = const Value.absent(),
+    this.cachedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DirectItemsCompanion.insert({
+    required String currentUserId,
+    required String conversationId,
+    required DateTime conversationCreatedAt,
+    required String otherParticipantId,
+    this.latestMessageId = const Value.absent(),
+    this.latestMessageSenderId = const Value.absent(),
+    this.latestMessageText = const Value.absent(),
+    this.latestMessageCreatedAt = const Value.absent(),
+    required int position,
+    this.cachedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : currentUserId = Value(currentUserId),
+       conversationId = Value(conversationId),
+       conversationCreatedAt = Value(conversationCreatedAt),
+       otherParticipantId = Value(otherParticipantId),
+       position = Value(position);
+  static Insertable<DirectItem> custom({
+    Expression<String>? currentUserId,
+    Expression<String>? conversationId,
+    Expression<DateTime>? conversationCreatedAt,
+    Expression<String>? otherParticipantId,
+    Expression<String>? latestMessageId,
+    Expression<String>? latestMessageSenderId,
+    Expression<String>? latestMessageText,
+    Expression<DateTime>? latestMessageCreatedAt,
+    Expression<int>? position,
+    Expression<DateTime>? cachedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (currentUserId != null) 'current_user_id': currentUserId,
+      if (conversationId != null) 'conversation_id': conversationId,
+      if (conversationCreatedAt != null)
+        'conversation_created_at': conversationCreatedAt,
+      if (otherParticipantId != null)
+        'other_participant_id': otherParticipantId,
+      if (latestMessageId != null) 'latest_message_id': latestMessageId,
+      if (latestMessageSenderId != null)
+        'latest_message_sender_id': latestMessageSenderId,
+      if (latestMessageText != null) 'latest_message_text': latestMessageText,
+      if (latestMessageCreatedAt != null)
+        'latest_message_created_at': latestMessageCreatedAt,
+      if (position != null) 'position': position,
+      if (cachedAt != null) 'cached_at': cachedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DirectItemsCompanion copyWith({
+    Value<String>? currentUserId,
+    Value<String>? conversationId,
+    Value<DateTime>? conversationCreatedAt,
+    Value<String>? otherParticipantId,
+    Value<String?>? latestMessageId,
+    Value<String?>? latestMessageSenderId,
+    Value<String?>? latestMessageText,
+    Value<DateTime?>? latestMessageCreatedAt,
+    Value<int>? position,
+    Value<DateTime>? cachedAt,
+    Value<int>? rowid,
+  }) {
+    return DirectItemsCompanion(
+      currentUserId: currentUserId ?? this.currentUserId,
+      conversationId: conversationId ?? this.conversationId,
+      conversationCreatedAt:
+          conversationCreatedAt ?? this.conversationCreatedAt,
+      otherParticipantId: otherParticipantId ?? this.otherParticipantId,
+      latestMessageId: latestMessageId ?? this.latestMessageId,
+      latestMessageSenderId:
+          latestMessageSenderId ?? this.latestMessageSenderId,
+      latestMessageText: latestMessageText ?? this.latestMessageText,
+      latestMessageCreatedAt:
+          latestMessageCreatedAt ?? this.latestMessageCreatedAt,
+      position: position ?? this.position,
+      cachedAt: cachedAt ?? this.cachedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (currentUserId.present) {
+      map['current_user_id'] = Variable<String>(currentUserId.value);
+    }
+    if (conversationId.present) {
+      map['conversation_id'] = Variable<String>(conversationId.value);
+    }
+    if (conversationCreatedAt.present) {
+      map['conversation_created_at'] = Variable<DateTime>(
+        conversationCreatedAt.value,
+      );
+    }
+    if (otherParticipantId.present) {
+      map['other_participant_id'] = Variable<String>(otherParticipantId.value);
+    }
+    if (latestMessageId.present) {
+      map['latest_message_id'] = Variable<String>(latestMessageId.value);
+    }
+    if (latestMessageSenderId.present) {
+      map['latest_message_sender_id'] = Variable<String>(
+        latestMessageSenderId.value,
+      );
+    }
+    if (latestMessageText.present) {
+      map['latest_message_text'] = Variable<String>(latestMessageText.value);
+    }
+    if (latestMessageCreatedAt.present) {
+      map['latest_message_created_at'] = Variable<DateTime>(
+        latestMessageCreatedAt.value,
+      );
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (cachedAt.present) {
+      map['cached_at'] = Variable<DateTime>(cachedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DirectItemsCompanion(')
+          ..write('currentUserId: $currentUserId, ')
+          ..write('conversationId: $conversationId, ')
+          ..write('conversationCreatedAt: $conversationCreatedAt, ')
+          ..write('otherParticipantId: $otherParticipantId, ')
+          ..write('latestMessageId: $latestMessageId, ')
+          ..write('latestMessageSenderId: $latestMessageSenderId, ')
+          ..write('latestMessageText: $latestMessageText, ')
+          ..write('latestMessageCreatedAt: $latestMessageCreatedAt, ')
+          ..write('position: $position, ')
+          ..write('cachedAt: $cachedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1849,6 +2550,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PostsTable posts = $PostsTable(this);
   late final $PostMediaTable postMedia = $PostMediaTable(this);
   late final $FeedItemsTable feedItems = $FeedItemsTable(this);
+  late final $DirectItemsTable directItems = $DirectItemsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1858,6 +2560,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     posts,
     postMedia,
     feedItems,
+    directItems,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1895,6 +2598,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('feed_items', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'users',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('direct_items', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'users',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('direct_items', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -1981,6 +2698,42 @@ final class $$UsersTableReferences
     ).filter((f) => f.currentUserId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_feedItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$DirectItemsTable, List<DirectItem>>
+  _directListsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.directItems,
+    aliasName: 'users__id__direct_items__current_user_id',
+  );
+
+  $$DirectItemsTableProcessedTableManager get directLists {
+    final manager = $$DirectItemsTableTableManager(
+      $_db,
+      $_db.directItems,
+    ).filter((f) => f.currentUserId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_directListsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$DirectItemsTable, List<DirectItem>>
+  _directParticipantsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.directItems,
+    aliasName: 'users__id__direct_items__other_participant_id',
+  );
+
+  $$DirectItemsTableProcessedTableManager get directParticipants {
+    final manager = $$DirectItemsTableTableManager($_db, $_db.directItems)
+        .filter(
+          (f) => f.otherParticipantId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(_directParticipantsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2106,6 +2859,56 @@ class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
           }) => $$FeedItemsTableFilterComposer(
             $db: $db,
             $table: $db.feedItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> directLists(
+    Expression<bool> Function($$DirectItemsTableFilterComposer f) f,
+  ) {
+    final $$DirectItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.directItems,
+      getReferencedColumn: (t) => t.currentUserId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DirectItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.directItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> directParticipants(
+    Expression<bool> Function($$DirectItemsTableFilterComposer f) f,
+  ) {
+    final $$DirectItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.directItems,
+      getReferencedColumn: (t) => t.otherParticipantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DirectItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.directItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2285,6 +3088,56 @@ class $$UsersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> directLists<T extends Object>(
+    Expression<T> Function($$DirectItemsTableAnnotationComposer a) f,
+  ) {
+    final $$DirectItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.directItems,
+      getReferencedColumn: (t) => t.currentUserId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DirectItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.directItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> directParticipants<T extends Object>(
+    Expression<T> Function($$DirectItemsTableAnnotationComposer a) f,
+  ) {
+    final $$DirectItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.directItems,
+      getReferencedColumn: (t) => t.otherParticipantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DirectItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.directItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$UsersTableTableManager
@@ -2304,6 +3157,8 @@ class $$UsersTableTableManager
             bool authoredPosts,
             bool latestLikedPosts,
             bool feedItemsRefs,
+            bool directLists,
+            bool directParticipants,
           })
         > {
   $$UsersTableTableManager(_$AppDatabase db, $UsersTable table)
@@ -2376,6 +3231,8 @@ class $$UsersTableTableManager
                 authoredPosts = false,
                 latestLikedPosts = false,
                 feedItemsRefs = false,
+                directLists = false,
+                directParticipants = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -2383,6 +3240,8 @@ class $$UsersTableTableManager
                     if (authoredPosts) db.posts,
                     if (latestLikedPosts) db.posts,
                     if (feedItemsRefs) db.feedItems,
+                    if (directLists) db.directItems,
+                    if (directParticipants) db.directItems,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -2438,6 +3297,44 @@ class $$UsersTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (directLists)
+                        await $_getPrefetchedData<
+                          User,
+                          $UsersTable,
+                          DirectItem
+                        >(
+                          currentTable: table,
+                          referencedTable: $$UsersTableReferences
+                              ._directListsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$UsersTableReferences(db, table, p0).directLists,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.currentUserId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (directParticipants)
+                        await $_getPrefetchedData<
+                          User,
+                          $UsersTable,
+                          DirectItem
+                        >(
+                          currentTable: table,
+                          referencedTable: $$UsersTableReferences
+                              ._directParticipantsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$UsersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).directParticipants,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.otherParticipantId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -2462,6 +3359,8 @@ typedef $$UsersTableProcessedTableManager =
         bool authoredPosts,
         bool latestLikedPosts,
         bool feedItemsRefs,
+        bool directLists,
+        bool directParticipants,
       })
     >;
 typedef $$PostsTableCreateCompanionBuilder =
@@ -3839,6 +4738,521 @@ typedef $$FeedItemsTableProcessedTableManager =
       FeedItem,
       PrefetchHooks Function({bool currentUserId, bool postId})
     >;
+typedef $$DirectItemsTableCreateCompanionBuilder =
+    DirectItemsCompanion Function({
+      required String currentUserId,
+      required String conversationId,
+      required DateTime conversationCreatedAt,
+      required String otherParticipantId,
+      Value<String?> latestMessageId,
+      Value<String?> latestMessageSenderId,
+      Value<String?> latestMessageText,
+      Value<DateTime?> latestMessageCreatedAt,
+      required int position,
+      Value<DateTime> cachedAt,
+      Value<int> rowid,
+    });
+typedef $$DirectItemsTableUpdateCompanionBuilder =
+    DirectItemsCompanion Function({
+      Value<String> currentUserId,
+      Value<String> conversationId,
+      Value<DateTime> conversationCreatedAt,
+      Value<String> otherParticipantId,
+      Value<String?> latestMessageId,
+      Value<String?> latestMessageSenderId,
+      Value<String?> latestMessageText,
+      Value<DateTime?> latestMessageCreatedAt,
+      Value<int> position,
+      Value<DateTime> cachedAt,
+      Value<int> rowid,
+    });
+
+final class $$DirectItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $DirectItemsTable, DirectItem> {
+  $$DirectItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $UsersTable _currentUserIdTable(_$AppDatabase db) =>
+      db.users.createAlias('direct_items__current_user_id__users__id');
+
+  $$UsersTableProcessedTableManager get currentUserId {
+    final $_column = $_itemColumn<String>('current_user_id')!;
+
+    final manager = $$UsersTableTableManager(
+      $_db,
+      $_db.users,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_currentUserIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $UsersTable _otherParticipantIdTable(_$AppDatabase db) =>
+      db.users.createAlias('direct_items__other_participant_id__users__id');
+
+  $$UsersTableProcessedTableManager get otherParticipantId {
+    final $_column = $_itemColumn<String>('other_participant_id')!;
+
+    final manager = $$UsersTableTableManager(
+      $_db,
+      $_db.users,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_otherParticipantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$DirectItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $DirectItemsTable> {
+  $$DirectItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get conversationId => $composableBuilder(
+    column: $table.conversationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get conversationCreatedAt => $composableBuilder(
+    column: $table.conversationCreatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get latestMessageId => $composableBuilder(
+    column: $table.latestMessageId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get latestMessageSenderId => $composableBuilder(
+    column: $table.latestMessageSenderId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get latestMessageText => $composableBuilder(
+    column: $table.latestMessageText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get latestMessageCreatedAt => $composableBuilder(
+    column: $table.latestMessageCreatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get cachedAt => $composableBuilder(
+    column: $table.cachedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$UsersTableFilterComposer get currentUserId {
+    final $$UsersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.currentUserId,
+      referencedTable: $db.users,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UsersTableFilterComposer(
+            $db: $db,
+            $table: $db.users,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$UsersTableFilterComposer get otherParticipantId {
+    final $$UsersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.otherParticipantId,
+      referencedTable: $db.users,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UsersTableFilterComposer(
+            $db: $db,
+            $table: $db.users,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DirectItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DirectItemsTable> {
+  $$DirectItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get conversationId => $composableBuilder(
+    column: $table.conversationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get conversationCreatedAt => $composableBuilder(
+    column: $table.conversationCreatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get latestMessageId => $composableBuilder(
+    column: $table.latestMessageId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get latestMessageSenderId => $composableBuilder(
+    column: $table.latestMessageSenderId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get latestMessageText => $composableBuilder(
+    column: $table.latestMessageText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get latestMessageCreatedAt => $composableBuilder(
+    column: $table.latestMessageCreatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get cachedAt => $composableBuilder(
+    column: $table.cachedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$UsersTableOrderingComposer get currentUserId {
+    final $$UsersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.currentUserId,
+      referencedTable: $db.users,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UsersTableOrderingComposer(
+            $db: $db,
+            $table: $db.users,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$UsersTableOrderingComposer get otherParticipantId {
+    final $$UsersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.otherParticipantId,
+      referencedTable: $db.users,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UsersTableOrderingComposer(
+            $db: $db,
+            $table: $db.users,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DirectItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DirectItemsTable> {
+  $$DirectItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get conversationId => $composableBuilder(
+    column: $table.conversationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get conversationCreatedAt => $composableBuilder(
+    column: $table.conversationCreatedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get latestMessageId => $composableBuilder(
+    column: $table.latestMessageId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get latestMessageSenderId => $composableBuilder(
+    column: $table.latestMessageSenderId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get latestMessageText => $composableBuilder(
+    column: $table.latestMessageText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get latestMessageCreatedAt => $composableBuilder(
+    column: $table.latestMessageCreatedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get cachedAt =>
+      $composableBuilder(column: $table.cachedAt, builder: (column) => column);
+
+  $$UsersTableAnnotationComposer get currentUserId {
+    final $$UsersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.currentUserId,
+      referencedTable: $db.users,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UsersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.users,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$UsersTableAnnotationComposer get otherParticipantId {
+    final $$UsersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.otherParticipantId,
+      referencedTable: $db.users,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UsersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.users,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DirectItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DirectItemsTable,
+          DirectItem,
+          $$DirectItemsTableFilterComposer,
+          $$DirectItemsTableOrderingComposer,
+          $$DirectItemsTableAnnotationComposer,
+          $$DirectItemsTableCreateCompanionBuilder,
+          $$DirectItemsTableUpdateCompanionBuilder,
+          (DirectItem, $$DirectItemsTableReferences),
+          DirectItem,
+          PrefetchHooks Function({bool currentUserId, bool otherParticipantId})
+        > {
+  $$DirectItemsTableTableManager(_$AppDatabase db, $DirectItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DirectItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DirectItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DirectItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> currentUserId = const Value.absent(),
+                Value<String> conversationId = const Value.absent(),
+                Value<DateTime> conversationCreatedAt = const Value.absent(),
+                Value<String> otherParticipantId = const Value.absent(),
+                Value<String?> latestMessageId = const Value.absent(),
+                Value<String?> latestMessageSenderId = const Value.absent(),
+                Value<String?> latestMessageText = const Value.absent(),
+                Value<DateTime?> latestMessageCreatedAt = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<DateTime> cachedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DirectItemsCompanion(
+                currentUserId: currentUserId,
+                conversationId: conversationId,
+                conversationCreatedAt: conversationCreatedAt,
+                otherParticipantId: otherParticipantId,
+                latestMessageId: latestMessageId,
+                latestMessageSenderId: latestMessageSenderId,
+                latestMessageText: latestMessageText,
+                latestMessageCreatedAt: latestMessageCreatedAt,
+                position: position,
+                cachedAt: cachedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String currentUserId,
+                required String conversationId,
+                required DateTime conversationCreatedAt,
+                required String otherParticipantId,
+                Value<String?> latestMessageId = const Value.absent(),
+                Value<String?> latestMessageSenderId = const Value.absent(),
+                Value<String?> latestMessageText = const Value.absent(),
+                Value<DateTime?> latestMessageCreatedAt = const Value.absent(),
+                required int position,
+                Value<DateTime> cachedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DirectItemsCompanion.insert(
+                currentUserId: currentUserId,
+                conversationId: conversationId,
+                conversationCreatedAt: conversationCreatedAt,
+                otherParticipantId: otherParticipantId,
+                latestMessageId: latestMessageId,
+                latestMessageSenderId: latestMessageSenderId,
+                latestMessageText: latestMessageText,
+                latestMessageCreatedAt: latestMessageCreatedAt,
+                position: position,
+                cachedAt: cachedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$DirectItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({currentUserId = false, otherParticipantId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (currentUserId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.currentUserId,
+                                    referencedTable:
+                                        $$DirectItemsTableReferences
+                                            ._currentUserIdTable(db),
+                                    referencedColumn:
+                                        $$DirectItemsTableReferences
+                                            ._currentUserIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (otherParticipantId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.otherParticipantId,
+                                    referencedTable:
+                                        $$DirectItemsTableReferences
+                                            ._otherParticipantIdTable(db),
+                                    referencedColumn:
+                                        $$DirectItemsTableReferences
+                                            ._otherParticipantIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$DirectItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DirectItemsTable,
+      DirectItem,
+      $$DirectItemsTableFilterComposer,
+      $$DirectItemsTableOrderingComposer,
+      $$DirectItemsTableAnnotationComposer,
+      $$DirectItemsTableCreateCompanionBuilder,
+      $$DirectItemsTableUpdateCompanionBuilder,
+      (DirectItem, $$DirectItemsTableReferences),
+      DirectItem,
+      PrefetchHooks Function({bool currentUserId, bool otherParticipantId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3851,4 +5265,6 @@ class $AppDatabaseManager {
       $$PostMediaTableTableManager(_db, _db.postMedia);
   $$FeedItemsTableTableManager get feedItems =>
       $$FeedItemsTableTableManager(_db, _db.feedItems);
+  $$DirectItemsTableTableManager get directItems =>
+      $$DirectItemsTableTableManager(_db, _db.directItems);
 }

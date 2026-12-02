@@ -1,10 +1,13 @@
 import 'package:drift/drift.dart';
 import 'package:instagram_clone/database/database.dart';
+import 'package:instagram_clone/models/conversation_model.dart';
+import 'package:instagram_clone/models/domain/direct_conversation_item.dart';
 import 'package:instagram_clone/models/domain/post_item.dart';
 import 'package:instagram_clone/models/domain/post_with_media.dart';
 import 'package:instagram_clone/models/domain/profile_data.dart';
 import 'package:instagram_clone/models/post_media_model.dart';
 import 'package:instagram_clone/models/post_model.dart';
+import 'package:instagram_clone/models/message_model.dart';
 import 'package:instagram_clone/models/user_model.dart';
 
 class LocalDataSource {
@@ -322,8 +325,103 @@ class LocalDataSource {
     }
   }
 
+  Future<void> saveDirectConversationItems(
+    UserModel currentUser,
+    List<DirectConversationItem> items,
+  ) async {
+    await database.transaction(() async {
+      await saveUser(currentUser);
+      final deleteItems = database.delete(database.directItems);
+      deleteItems.where((item) => item.currentUserId.equals(currentUser.id));
+      await deleteItems.go();
+
+      final cachedAt = DateTime.now();
+      for (var index = 0; index < items.length; index++) {
+        final item = items[index];
+        await saveUser(item.otherParticipant);
+        final message = item.latestMessage;
+
+        await database
+            .into(database.directItems)
+            .insert(
+              DirectItemsCompanion.insert(
+                currentUserId: currentUser.id,
+                conversationId: item.conversation.id,
+                conversationCreatedAt: item.conversation.createdAt,
+                otherParticipantId: item.otherParticipant.id,
+                latestMessageId: Value(message?.id),
+                latestMessageSenderId: Value(message?.senderId),
+                latestMessageText: Value(message?.text),
+                latestMessageCreatedAt: Value(message?.createdAt),
+                position: index,
+                cachedAt: Value(cachedAt),
+              ),
+            );
+      }
+    });
+  }
+
+  Future<List<DirectConversationItem>> getDirectConversationItems(
+    String currentUserId,
+  ) async {
+    return database.transaction(() async {
+      final query = database.select(database.directItems);
+      query.where((item) => item.currentUserId.equals(currentUserId));
+      query.orderBy([(item) => OrderingTerm.asc(item.position)]);
+      final savedItems = await query.get();
+
+      final userIds = <String>[];
+      for (final item in savedItems) {
+        userIds.add(item.otherParticipantId);
+      }
+      final usersQuery = database.select(database.users);
+      usersQuery.where((user) => user.id.isIn(userIds));
+      final users = await usersQuery.get();
+      final usersById = <String, User>{};
+      for (final user in users) {
+        usersById[user.id] = user;
+      }
+
+      final items = <DirectConversationItem>[];
+      for (final savedItem in savedItems) {
+        final user = usersById[savedItem.otherParticipantId];
+        if (user == null) {
+          continue;
+        }
+
+        MessageModel? latestMessage;
+        if (savedItem.latestMessageId != null &&
+            savedItem.latestMessageSenderId != null &&
+            savedItem.latestMessageText != null &&
+            savedItem.latestMessageCreatedAt != null) {
+          latestMessage = MessageModel(
+            id: savedItem.latestMessageId!,
+            conversationId: savedItem.conversationId,
+            senderId: savedItem.latestMessageSenderId!,
+            text: savedItem.latestMessageText!,
+            createdAt: savedItem.latestMessageCreatedAt!,
+          );
+        }
+
+        items.add(
+          DirectConversationItem(
+            conversation: ConversationModel(
+              id: savedItem.conversationId,
+              createdAt: savedItem.conversationCreatedAt,
+            ),
+            otherParticipant: _userModel(user),
+            latestMessage: latestMessage,
+            activeStory: null,
+          ),
+        );
+      }
+      return items;
+    });
+  }
+
   Future<void> clearCache() async {
     await database.transaction(() async {
+      await database.delete(database.directItems).go();
       await database.delete(database.feedItems).go();
       await database.delete(database.postMedia).go();
       await database.delete(database.posts).go();

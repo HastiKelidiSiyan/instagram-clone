@@ -77,7 +77,27 @@ class FeedItems extends Table {
   List<String> get customConstraints => ['CHECK (position >= 0)'];
 }
 
-@DriftDatabase(tables: [Users, Posts, PostMedia, FeedItems])
+class DirectItems extends Table {
+  @ReferenceName('directLists')
+  TextColumn get currentUserId =>
+      text().references(Users, #id, onDelete: KeyAction.cascade)();
+  TextColumn get conversationId => text()();
+  DateTimeColumn get conversationCreatedAt => dateTime()();
+  @ReferenceName('directParticipants')
+  TextColumn get otherParticipantId =>
+      text().references(Users, #id, onDelete: KeyAction.cascade)();
+  TextColumn get latestMessageId => text().nullable()();
+  TextColumn get latestMessageSenderId => text().nullable()();
+  TextColumn get latestMessageText => text().nullable()();
+  DateTimeColumn get latestMessageCreatedAt => dateTime().nullable()();
+  IntColumn get position => integer()();
+  DateTimeColumn get cachedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {currentUserId, conversationId};
+}
+
+@DriftDatabase(tables: [Users, Posts, PostMedia, FeedItems, DirectItems])
 class AppDatabase extends _$AppDatabase {
   static final AppDatabase instance = AppDatabase();
 
