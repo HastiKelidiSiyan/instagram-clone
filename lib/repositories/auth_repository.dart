@@ -1,3 +1,4 @@
+import 'package:instagram_clone/data_source/local_data_source.dart';
 import 'package:instagram_clone/models/auth_model.dart';
 
 import '../core/storage/secure_token_storage.dart';
@@ -30,7 +31,11 @@ class AuthRepository {
     try {
       await remoteDataSource.logout();
     } finally {
-      await tokenStorage.clearSession();
+      try {
+        await LocalDataSource().clearCache();
+      } finally {
+        await tokenStorage.clearSession();
+      }
     }
   }
 
